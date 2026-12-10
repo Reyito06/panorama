@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistema de Compra y Venta</title>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<header>
+<h1>Sistema de Compra y Venta</h1>
+<p>Control administrativo del negocio</p>
+</header>
+
+<nav>
+<button onclick="mostrar('inicio')">Inicio</button>
+<button onclick="mostrar('productos')">Productos</button>
+<button onclick="mostrar('clientes')">Clientes</button>
+<button onclick="mostrar('ventas')">Ventas</button>
+<button onclick="mostrar('reportes')">Reportes</button>
+</nav>
+
+<main>
+
+<section id="inicio">
+<h2>Menú Principal</h2>
+<p>Bienvenido al Sistema de Compra y Venta.</p>
+<p>Administra productos, clientes e inventario.</p>
+</section>
+
+<section id="productos" hidden>
+<h2>Registro de Productos</h2>
+<input id="nombre" placeholder="Producto">
+<input id="precio" type="number" placeholder="Precio">
+<input id="cantidad" type="number" placeholder="Cantidad">
+<button onclick="agregarProducto()">Guardar</button>
+
+<table>
+<thead><tr><th>Producto</th><th>Precio</th><th>Existencia</th><th>Acción</th></tr></thead>
+<tbody id="listaProductos"></tbody>
+</table>
+</section>
+
+<section id="clientes" hidden>
+<h2>Registro de Clientes</h2>
+<input id="nombreCliente" placeholder="Nombre">
+<input id="telefono" placeholder="Teléfono">
+<button onclick="agregarCliente()">Guardar</button>
+
+<table>
+<thead><tr><th>Cliente</th><th>Teléfono</th></tr></thead>
+<tbody id="listaClientes"></tbody>
+</table>
+</section>
+
+<section id="ventas" hidden>
+<h2>Registro de Ventas</h2>
+<input id="productoVenta" placeholder="Nombre del producto">
+<input id="cantidadVenta" type="number" placeholder="Cantidad">
+<button onclick="registrarVenta()">Registrar venta</button>
+<p id="resultadoVenta"></p>
+
+<h3>Historial de ventas</h3>
+<table>
+<thead><tr><th>Fecha</th><th>Producto</th><th>Cantidad</th><th>Total</th></tr></thead>
+<tbody id="listaVentas"></tbody>
+</table>
+</section>
+
+<section id="reportes" hidden>
+<h2>Reportes</h2>
+<p>Productos: <span id="totalProductos">0</span></p>
+<p>Clientes: <span id="totalClientes">0</span></p>
+<p>Ventas: <span id="totalVentas">0</span></p>
+<p>Total vendido: <span id="totalDinero">RD$ 0.00</span></p>
+</section>
+
+</main>
+
+<footer>
+<p>Proyecto Académico UASD | Sistema de Compra y Venta</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
